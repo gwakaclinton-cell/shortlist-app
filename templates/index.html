@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Systems Analyst Shortlisting</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin: 12px 0; }
+    #result { margin-top: 20px; padding: 14px; background: #eef3ff; border-radius: 8px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Shortlisting Procedure</h1>
+  <label><input type="checkbox" id="accredited"> Accredited systems analyst</label>
+  <label><input type="checkbox" id="case"> CASE experience</label>
+  <label><input type="checkbox" id="fourgl"> 4GL experience</label>
+  <div id="result">Outcome: Rejected</div>
+
+  <script>
+    const ids = ["accredited", "case", "fourgl"];
+
+    async function update() {
+      const body = {};
+      ids.forEach(id => body[id] = document.getElementById(id).checked);
+      const response = await fetch("/api/decide", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const data = await response.json();
+      document.getElementById("result").textContent = "Outcome: " + data.result;
+    }
+
+    ids.forEach(id => document.getElementById(id).addEventListener("change", update));
+  </script>
+</body>
+</html>
