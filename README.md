@@ -1,4 +1,5 @@
 # Systems Analyst Shortlisting App
+![App screenshot](screenshot.png)
 
 COM 2114 CAT 1, Section B, Question 6.
 
