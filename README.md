@@ -1,4 +1,5 @@
 # Systems Analyst Shortlisting App
+![Tests](https://github.com/gwakaclinton-cell/shortlist-app/actions/workflows/test.yml/badge.svg)
 ![App screenshot](screenshot.png)
 
 COM 2114 CAT 1, Section B, Question 6.
